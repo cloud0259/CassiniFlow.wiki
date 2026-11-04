@@ -24,7 +24,7 @@ CassiniFlow intègre ses propres encodeurs et décodeurs haute performance pour 
 
 | Format | Extension | Usage Recommandé | Spécificités |
 | :--- | :--- | :--- | :--- |
-| **SER** *(Recommandé)* | `.ser` | AutoStakkert!, Siril, Registax | **Sans perte**. Conserve les horodatages UTC exacts à la milliseconde. Le format roi en lucky imaging. |
+| **SER** *(Recommandé)* | `.ser` | Empilement natif CassiniFlow & Prétraitement | **Sans perte**. Conserve les horodatages UTC exacts à la milliseconde. Le format roi en lucky imaging. |
 | **FITS** | `.fits` | Empilement scientifique, photométrie | Standard astronomique 16-bit. |
 | **AVI** | `.avi` | Compatibilité avec anciens outils | Format DIB non compressé. Attention à la limite standard de 2 à 4 Go du conteneur AVI. |
 | **MP4** | `.mp4` | Partage web, réseaux sociaux | Compression vidéo H.264. |

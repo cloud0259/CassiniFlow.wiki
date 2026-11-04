@@ -33,7 +33,7 @@ CassiniFlow prend en charge les 4 dispositions standard de blocs 2×2 :
 
 ### Protection de la Matrice de Bayer (`ProtectBayerPattern`)
 
-Certains astrophotographes préfèrent conserver le flux en RAW Bayer pour effectuer l'empilement directement sous AutoStakkert! ou Siril sans interpolation préalable.
+Certains astrophotographes préfèrent conserver le flux en RAW Bayer pour effectuer l'empilement directement sur la trame brute sans interpolation préalable.
 
 CassiniFlow intègre une option **Protéger la matrice de Bayer** :
 * Verrouille les décalages de centrage et de recadrage sur des **multiples pairs de 2×2 pixels**.

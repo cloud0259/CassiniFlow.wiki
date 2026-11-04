@@ -17,7 +17,7 @@
   - Uncheck **Reject Under Minimum Size** or decrease the pixel size threshold.
 
 #### 3. How can I ensure the file size remains as small as possible?
-* **Fix**: Enable **Cropping**. Cropping a 1920×1080 sensor frame down to a 512×512 bounding box reduces the data volume by almost 90%, speeding up both disk writing and subsequent AutoStakkert! stacking.
+* **Fix**: Enable **Cropping**. Cropping a 1920×1080 sensor frame down to a 512×512 bounding box reduces the data volume by almost 90%, speeding up both disk writing and multi-zone alignment stacking.
 
 ---
 

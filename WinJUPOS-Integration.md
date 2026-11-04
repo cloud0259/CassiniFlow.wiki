@@ -32,6 +32,6 @@ When **Enable WinJUPOS Naming** is checked in CassiniFlow:
 ### Frame Re-indexing & Timestamp Preservation
 
 Unlike standard video trimmers that destroy timing metadata:
-* CassiniFlow writes a fresh, compliant Lucam SER timestamp array in the output file header.
-* Stacking software like AutoStakkert! and measurement tools like WinJUPOS read these timestamps natively, guaranteeing high-accuracy ephemeris alignment and longitude measurement.
+* CassiniFlow writes a fresh, compliant Lucam SER timestamp array in the output file header, while also calculating the exact mid-point timestamp for stacked master images.
+* Measurement tools like WinJUPOS read these timestamps natively, guaranteeing high-accuracy ephemeris alignment and longitude measurement.
 

@@ -3,7 +3,7 @@
 [![CassiniFlow](images/icon_256x256.png)](Home)
 
 **CassiniFlow Wiki**  
-*Astronomical Lucky Imaging Preprocessor*
+*Astronomical Lucky Imaging & Multi-Zone Stacking Suite*
 
 ---
 
@@ -24,6 +24,7 @@
 
 - **Desktop Application (GUI)**
   - [User Interface Overview](GUI-Overview)
+  - [Multi-Zone Stacking](Multi-Zone-Stacking)
   - [Centering & Cropping](Centering-and-Cropping)
   - [Debayering RAW Sensor](Debayering-Guide)
   - [Atmospheric Quality Grading](Quality-Grading)
@@ -49,6 +50,7 @@
 
 - **Interface Graphique (Desktop)**
   - [Vue d'Ensemble de l'UI](GUI-Overview-FR)
+  - [Empilement Multi-Zones](Multi-Zone-Stacking-FR)
   - [Centrage & Recadrage](Centering-and-Cropping-FR)
   - [Débayérisation RAW](Debayering-Guide-FR)
   - [Tri & Qualité de Seeing](Quality-Grading-FR)
@@ -61,4 +63,3 @@
 - **Support & Architecture**
   - [Dépannage & FAQ](Troubleshooting-FR)
   - [Architecture Hexagonale & DDD](Hexagonal-Architecture-FR)
-

@@ -4,7 +4,7 @@
 
 # Guide de Démarrage Rapide
 
-Prétraitez votre première capture planétaire en moins de 3 minutes.
+Traitez et empilez votre première capture planétaire en moins de 3 minutes.
 
 ---
 
@@ -16,46 +16,51 @@ Prétraitez votre première capture planétaire en moins de 3 minutes.
 
 ---
 
-### Étape 2 : Centrage planétaire & Recadrage (Crop)
+### Étape 2 : Choix du Mode de Traitement
 
-1. Dans le panneau latéral droit des **Options de traitement** :
-   - Cochez **Centrer l'objet** : CassiniFlow détecte le limbe planétaire et calcule le centre de gravité (CoG) sub-pixel.
-   - Cochez **Détection auto de la taille** ou entrez une boîte de découpe fixe (ex : `512 × 512` ou `640 × 640`).
-2. Déplacez le curseur de sélection d'image sous le visualiseur pour vérifier que le réticule jaune suit fidèlement la planète sur différentes trames.
-
-> [!TIP]
-> Recadrer une image de 1920×1080 à 512×512 réduit le poids du fichier final de près de **88%**, ce qui accélère la pose des points d'alignement et le calcul sous AutoStakkert! d'un facteur 5 à 10.
+Dans le panneau latéral droit des **Options de traitement**, choisissez votre mode :
+* **Flux Direct Tout-en-Un** *(Recommandé)* : Pipeline complet en un seul clic—centre, débayérise, calibre la grille de points d'alignement et produit l'image empilée finale.
+* **Prétraitement Seul** : Centre, recadre, débayérise et filtre par qualité, en exportant un fichier SER/FITS épuré.
+* **Empilement Seul** : Exécute l'alignement multi-zones et l'empilement sur une séquence déjà stabilisée.
 
 ---
 
-### Étape 3 : Débayérisation (Caméras couleur OSC)
+### Étape 3 : Centrage planétaire & Recadrage (Crop)
+
+1. Dans la section **Centrage & Détection** :
+   - Cochez **Centrer l'objet** : CassiniFlow détecte le limbe planétaire et calcule le centre de gravité (CoG) sub-pixel.
+   - Cochez **Détection auto de la taille** ou entrez une boîte de découpe fixe (ex : `512 × 512` ou `640 × 640`).
+2. Déplacez le curseur de sélection sous le visualiseur pour vérifier que le réticule jaune suit fidèlement la planète sur différentes trames.
+
+> [!TIP]
+> Recadrer une image de 1920×1080 à 512×512 réduit le volume de données de près de **88%**, ce qui accélère le calcul de l'inter-corrélation de la grille d'un facteur 5 à 10.
+
+---
+
+### Étape 4 : Débayérisation (Caméras couleur OSC)
 
 Si votre caméra est équipée d'un capteur CMOS couleur capturant en flux RAW Bayer :
 1. Activez **Débayériser**.
 2. Sélectionnez la matrice de votre capteur (ex : `RGGB`, `BGGR`, `GBRG`, ou `GRBG`).
 3. Choisissez l'algorithme d'interpolation :
    - **Bilinéaire** : Ultra rapide.
-   - **HQ Linear** : Excellent compromis netteté / temps de calcul.
-   - **Malvar-He-Cutler** : Recommandé pour préserver les fins contrastes (bandes nuageuses de Jupiter, division de Cassini sur Saturne).
+   - **HQ Linear** : Excellent compromis netteté / rapidité.
+   - **Malvar-He-Cutler** : Recommandé pour préserver les fins contrastes (bandes nuageuses de Jupiter, anneaux de Saturne).
 
 ---
 
-### Étape 4 : Tri de qualité (Seeing atmosphérique)
+### Étape 5 : Paramètres d'Empilement Multi-Zones (Stacking)
 
-1. Cochez **Tri par qualité**.
-2. Définissez la règle de conservation :
-   - **Pourcentage** : ex. Conserver les **25%** ou **30%** d'images les plus nettes.
-   - **Nombre fixe** : ex. Conserver les **1 500 meilleures images**.
-3. Algorithme : Sélectionnez `Gradient Sharpness` (idéal pour le planétaire et le lunaire).
+1. Dans la section **Empilement & Alignement** :
+   - Définissez la **Taille des tuiles d'alignement** (par défaut : `48 px`).
+   - Indiquez les paliers d'empilement (ex : conserver les `15%`, `25%` et `50%` meilleures images).
+   - Activez le **Drizzle** (`1.5×` ou `3.0×`) si vous souhaitez un sur-échantillonnage sub-pixel.
+   - Cochez **Correction ADC** pour recaler automatiquement les couches chromatiques atmosphériques.
 
 ---
 
-### Étape 5 : Lancement du traitement
+### Étape 6 : Lancement du traitement & Résultat
 
-1. Choisissez le format de sortie (recommandé : `SER`).
-2. Indiquez le dossier de destination.
-3. Cliquez sur **Démarrer le traitement**.
-4. Suivez la progression en direct (taux d'images par seconde, temps restant, consommation mémoire).
-
-Une fois le traitement terminé, importez directement le fichier SER obtenu dans **AutoStakkert!** ou **Siril** pour réaliser l'empilement !
-
+1. Cliquez sur **Démarrer le traitement**.
+2. Suivez en temps réel la détection, la corrélation locale par tuile et l'empilement.
+3. Une fois terminé, vos images maîtresses empilées (`.fits`, `.tif` ou `.png`) sont enregistrées dans le dossier de sortie, prêtes pour la dé-rotation sous WinJUPOS ou la finition par ondelettes !

@@ -32,6 +32,6 @@ Lorsque l'option **Nommage WinJUPOS** est cochée dans CassiniFlow :
 ### Préservation des Timestamps dans le Fichier SER
 
 À l'inverse des logiciels de montage vidéo classiques qui réinitialisent la base de temps :
-* CassiniFlow réécrit la table complète des horodatages Lucam SER dans la remorque (*trailer*) du fichier.
-* **AutoStakkert!** et **WinJUPOS** récupèrent ces données temporelles d'origine, assurant la parfaite exactitude des calculs d'éphémérides et des longitudes planétaires (Système I, Système II, Système III).
+* CassiniFlow réécrit la table complète des horodatages Lucam SER dans la remorque (*trailer*) du fichier, et calcule l'instant médian exact pour les images maîtresses empilées.
+* **WinJUPOS** récupère ces données temporelles d'origine, assurant la parfaite exactitude des calculs d'éphémérides et des longitudes planétaires (Système I, Système II, Système III).
 

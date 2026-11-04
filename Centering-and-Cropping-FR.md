@@ -33,7 +33,7 @@ Le recadrage permet de limiter l'image à la boîte entourant la planète :
 | Mode | Fonctionnement | Usage Recommandé |
 | :--- | :--- | :--- |
 | **Taille Automatique** | Mesure le diamètre apparent via `PlanetSizeAnalyzer` et applique une marge de sécurité. | Traitement de lots de planètes de tailles différentes. |
-| **Boîte Fixe (ex : 512×512)** | Impose des dimensions strictement identiques centrées sur la planète. | Idéal pour la grille de points d'alignement d'**AutoStakkert!**. |
+| **Boîte Fixe (ex : 512×512)** | Impose des dimensions strictement identiques centrées sur la planète. | Idéal pour les grilles de points d'alignement et les canevas d'empilement uniformes. |
 | **Décalages ($X, Y$)** | Déplace le centre de découpe d'un certain nombre de pixels. | Idéal pour inclure les satellites (Io, Europe, Ganymède, Titan) à côté du globe. |
 
 ---

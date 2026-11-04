@@ -24,7 +24,7 @@ CassiniFlow includes custom native decoders and encoders for astronomical files,
 
 | Format | Extension | Best Used For | Notes |
 | :--- | :--- | :--- | :--- |
-| **SER** *(Recommended)* | `.ser` | AutoStakkert!, Siril, Registax | **Lossless**. Preserves sub-millisecond timestamps per frame. Ideal for lucky imaging pipelines. |
+| **SER** *(Recommended)* | `.ser` | Native CassiniFlow Stacking & Preprocessing | **Lossless**. Preserves sub-millisecond timestamps per frame. Ideal for lucky imaging pipelines. |
 | **FITS** | `.fits` | Professional stacking, photometry | Astronomical standard 16-bit integer cube or sequence. |
 | **AVI** | `.avi` | Compatibility with older tools | Uncompressed DIB format. Max 2 GB/4 GB file size limit apply per standard AVI spec. |
 | **MP4** | `.mp4` | Web sharing, documentation | H.264 compressed video. |

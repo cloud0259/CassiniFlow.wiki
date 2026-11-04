@@ -33,7 +33,7 @@ Cropping reduces frame size to the strict bounding box around the planet:
 | Mode | Behavior | Best Used For |
 | :--- | :--- | :--- |
 | **Auto-Detect Planet Size** | Analyzes planetary diameter via `PlanetSizeAnalyzer` and adds a safety margin padding. | Automated batch processing across different planets. |
-| **Fixed Box (e.g. 512×512)** | Forces every frame to strict identical dimensions centered on the target. | Recommended for **AutoStakkert!** alignment grids. |
+| **Fixed Box (e.g. 512×512)** | Forces every frame to strict identical dimensions centered on the target. | Recommended for alignment grids and uniform stacking canvases. |
 | **Offset Adjustments ($X, Y$)** | Shifts the center by a specified offset in pixels. | Framing planetary moons (e.g. Io, Europa, Titan) alongside the main planet. |
 
 ---

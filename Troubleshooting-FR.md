@@ -17,7 +17,7 @@
   - Réduisez la valeur de **Taille minimale de l'objet en pixels**.
 
 #### 3. Comment réduire au maximum la taille de mes fichiers et accélérer le traitement ?
-* **Solution** : Activez le **Recadrage (Crop)**. Passer d'une image native de 1920×1080 à un cadre centré de 512×512 réduit le poids du fichier de près de 90%, ce qui accélère l'écriture disque et divise le temps de calcul sous AutoStakkert! par 5 à 10.
+* **Solution** : Activez le **Recadrage (Crop)**. Passer d'une image native de 1920×1080 à un cadre centré de 512×512 réduit le poids du fichier de près de 90%, ce qui accélère l'écriture disque et décuple la vitesse de l'alignement multi-zones.
 
 ---
 

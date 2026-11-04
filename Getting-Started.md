@@ -4,7 +4,7 @@
 
 # Quickstart Guide
 
-Preprocess your first planetary capture in less than 3 minutes.
+Process and stack your first planetary capture in less than 3 minutes.
 
 ---
 
@@ -16,21 +16,30 @@ Preprocess your first planetary capture in less than 3 minutes.
 
 ---
 
-### Step 2: Configure Planetary Centering & Crop
+### Step 2: Choose Workflow Mode
 
-1. In the **Processing Options** panel on the right:
+In the **Processing Options** panel, pick your preferred mode:
+* **Direct Stream All-In-One** *(Recommended)*: Complete pipeline in one click—centers, debayers, tracks multi-zone alignment points, and stacks the final master image directly.
+* **Pre-Processing Only**: Centers, crops, and grades frames, exporting an optimized SER/FITS sequence.
+* **Stacking Only**: Performs multi-zone alignment and stacking on a previously stabilized sequence.
+
+---
+
+### Step 3: Configure Planetary Centering & Crop
+
+1. Under **Centering & Crop**:
    - Check **Enable Centering**: CassiniFlow will locate the planetary disc or limb and calculate its Center of Gravity (CoG).
    - Check **Auto-detect Size** or set a fixed crop box (e.g., `512 × 512` or `640 × 640`).
 2. Move the frame slider below the viewer to verify that the yellow reticle tracks the planet accurately across different frames.
 
 > [!TIP]
-> Cropping from 1920×1080 down to 512×512 reduces the final file size by nearly **88%**, accelerating subsequent AutoStakkert! alignment points and stacking by a factor of 5 to 10.
+> Cropping from 1920×1080 down to 512×512 reduces frame data by nearly **88%**, accelerating multi-zone cross-correlation and memory throughput by an order of magnitude.
 
 ---
 
-### Step 3: Configure Debayering (Color Cameras)
+### Step 4: Configure Debayering (Color Cameras)
 
-If your camera has a color CMOS sensor (OSC - One Shot Color) capturing in RAW format:
+If your camera has a color CMOS sensor (OSC) capturing in RAW format:
 1. Enable **Debayer**.
 2. Select your sensor matrix (e.g. `RGGB`, `BGGR`, `GBRG`, or `GRBG`).
 3. Choose an interpolation algorithm:
@@ -40,22 +49,18 @@ If your camera has a color CMOS sensor (OSC - One Shot Color) capturing in RAW f
 
 ---
 
-### Step 4: Quality Ranking (Atmospheric Seeing)
+### Step 5: Multi-Zone Stacking & Quality Parameters
 
-1. Enable **Quality Sorting**.
-2. Choose your filter strategy:
-   - **Percentage**: e.g., Keep **25%** or **30%** of the sharpest frames.
-   - **Fixed Count**: e.g., Keep top **1,500 frames**.
-3. Algorithm: Choose `Gradient Sharpness` (best for planetary and lunar details).
+1. In the **Stacking & Alignment** section:
+   - Set your **Alignment Tile Size** (default: `48 px`).
+   - Define stack tiers (e.g., `15%`, `25%`, `50%` of best frames).
+   - Enable **Drizzle** (`1.5×` or `3.0×`) if you want sub-pixel upscaling.
+   - Check **Atmospheric Dispersion Correction (ADC)** to align color channels automatically.
 
 ---
 
-### Step 5: Execute & Export
+### Step 6: Execute & View Final Master
 
-1. Select your target **Output Format** (default: `SER (High Performance)`).
-2. Choose your output folder.
-3. Click **Start Processing**.
-4. Observe the progress bar and real-time throughput metrics (FPS, elapsed time, memory usage).
-
-Once finished, open your output SER file directly in **AutoStakkert!** or **Siril** for stacking!
-
+1. Click **Start Processing**.
+2. Watch the live progress report showing detection, alignment point correlation, and summation.
+3. Once completed, your stacked master images (`.fits`, `.tif`, or `.png`) are saved in the output directory, ready for planetary de-rotation under WinJUPOS or finishing with wavelets!

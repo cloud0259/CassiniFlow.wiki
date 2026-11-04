@@ -33,7 +33,7 @@ CassiniFlow supports all 4 standard 2×2 Bayer arrangements:
 
 ### Bayer Pattern Protection (`ProtectBayerPattern`)
 
-In certain advanced workflows, astrophotographers prefer keeping RAW Bayer data intact throughout cropping and centering, deferring demosaicing directly to AutoStakkert! or Siril.
+In certain advanced workflows, astrophotographers prefer keeping RAW Bayer data intact throughout cropping and centering, deferring demosaicing directly to the final stacking phase.
 
 CassiniFlow includes a **Protect Bayer Pattern** mode:
 * Ensures all crop boundaries and centroid shifts align to **even $2 \times 2$ pixel steps**.
