@@ -63,4 +63,4 @@ Si votre caméra est équipée d'un capteur CMOS couleur capturant en flux RAW B
 
 1. Cliquez sur **Démarrer le traitement**.
 2. Suivez en temps réel la détection, la corrélation locale par tuile et l'empilement.
-3. Une fois terminé, vos images maîtresses empilées (`.fits`, `.tif` ou `.png`) sont enregistrées dans le dossier de sortie, prêtes pour la dé-rotation sous WinJUPOS ou la finition par ondelettes !
+3. Une fois terminé, vos images maîtresses empilées (`.fits`, `.tif` ou `.png`) sont enregistrées dans le dossier de sortie avec leurs horodatages UTC préservés, prêtes pour la finition par ondelettes !

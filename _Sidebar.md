@@ -24,12 +24,13 @@
 
 - **Desktop Application (GUI)**
   - [User Interface Overview](GUI-Overview)
+  - [Live Stacking Studio (Preview)](Live-Stacking-Studio)
   - [Multi-Zone Stacking](Multi-Zone-Stacking)
   - [Centering & Cropping](Centering-and-Cropping)
   - [Debayering RAW Sensor](Debayering-Guide)
   - [Atmospheric Quality Grading](Quality-Grading)
   - [Dark & Flat Calibration](Calibration)
-  - [WinJUPOS De-rotation Support](WinJUPOS-Integration)
+  - [Timestamps & Standard Naming](Timestamp-and-Export-Naming)
 
 - **Automation & CLI**
   - [Command Line Reference](CLI-Reference)
@@ -50,12 +51,13 @@
 
 - **Interface Graphique (Desktop)**
   - [Vue d'Ensemble de l'UI](GUI-Overview-FR)
+  - [Live Stacking Studio (Preview)](Live-Stacking-Studio-FR)
   - [Empilement Multi-Zones](Multi-Zone-Stacking-FR)
   - [Centrage & Recadrage](Centering-and-Cropping-FR)
   - [Débayérisation RAW](Debayering-Guide-FR)
   - [Tri & Qualité de Seeing](Quality-Grading-FR)
   - [Calibration (Darks & Flats)](Calibration-FR)
-  - [Intégration WinJUPOS](WinJUPOS-Integration-FR)
+  - [Horodatage & Nommage Standard](Timestamp-and-Export-Naming-FR)
 
 - **Automatisation & CLI**
   - [Référence Ligne de Commande](CLI-Reference-FR)

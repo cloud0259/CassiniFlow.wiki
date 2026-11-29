@@ -4,7 +4,7 @@
 
 # Référence de la Ligne de Commande (CLI)
 
-`CassiniFlow.Cli` est un exécutable autonome, léger et multiplateforme conçu pour les scripts d'automatisation de nuit, les traitements en masse par lot et l'intégration avec les logiciels de capture (FireCapture, SharpCap, N.I.N.A.).
+`CassiniFlow.Cli` est un exécutable autonome, léger et multiplateforme conçu pour les scripts d'automatisation de nuit, les traitements en masse par lot et l'intégration avec des chaînes d'acquisition astronomique externes.
 
 ---
 

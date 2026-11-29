@@ -4,7 +4,7 @@
 
 # Graphical User Interface (Desktop GUI)
 
-CassiniFlow features a reactive desktop interface powered by **Avalonia UI 11.2** and **CommunityToolkit.Mvvm**, offering native themes (Dark, Light, Night/Red) and dynamic English/French localization.
+CassiniFlow features a reactive desktop interface powered by **Avalonia UI 12.1.5** and **CommunityToolkit.Mvvm**, offering three native themes (`DeepSpaceDark`, `CleanLabLight`, `NightVision`), dynamic English/French localization, and state-aware menus.
 
 ![CassiniFlow Interface](images/cassiniflow_screen_dark.png)
 
@@ -61,11 +61,23 @@ Grouped into intuitive collapsible accordions:
 3. **Debayering**: Matrix choice (RGGB, BGGR, GBRG, GRBG) and algorithm (Bilinear, HQ, Malvar-He-Cutler).
 4. **Quality & Seeing Selection**: Percentage or top count threshold, metric selection.
 5. **Calibration**: Master Dark, Master Flat, and Hot-Pixel elimination.
-6. **Output**: Target format (SER, FITS, AVI, etc.), WinJUPOS naming toggle, output directory.
+6. **Output**: Target format (SER, FITS, AVI, etc.), astronomical timestamped naming toggle (`YYYY-MM-DD-HHMM_S-Target`), output directory.
 
 ---
 
-### 4. Bottom Status & Telemetry Bar
+### 4. Workflow Modes, Dynamic Menus & Unified Settings
+
+* **4 Workflow Modes** in the top bar:
+  1. **Direct Stream (All-in-One)**
+  2. **Pre-Processing Only**
+  3. **Stacking Only**
+  4. **Live Stacking *(preview)*** — uses an **isolated live viewer** (separate from offline file/master previews) and **locks mode switching** while live stacking is running.
+* **State-Aware Main Menu**: File, Preview, and Action menu items automatically adapt and disable unavailable actions based on the active mode and current execution/stacking state.
+* **Unified Settings Dialog**: Configure theme (`DeepSpaceDark`, `CleanLabLight`, `NightVision`), language (`EN` / `FR`), and hardware simulator visibility (off by default).
+
+---
+
+### 5. Bottom Status & Telemetry Bar
 
 During execution, the status bar delivers live performance statistics:
 * Processing speed in **Frames Per Second (FPS)**.

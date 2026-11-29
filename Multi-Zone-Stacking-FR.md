@@ -48,7 +48,8 @@ Générez plusieurs versions d'empilement en un seul passage sans relire la vid�
 * **Par Nombre d'Images** : ex. `250`, `500`, `1 000` images.
 CassiniFlow exporte chaque palier dans un fichier maître 16-bit distinct pour vous permettre de comparer le rapport signal/bruit optimal.
 
-#### 5. Traitements Post-Empilement
+#### 5. Traitements Post-Empilement & Dérotation de Champ Alt-Az 2D
+* **Dérotation de Champ Alt-Az 2D (`FieldDerotationEngine`)** : Pour les montures azimutales / Dobson, calcule la variation exacte de l'angle parallactique $q(t) - q(t_{\text{ref}})$ à partir de la latitude du lieu, de la hauteur et de l'azimut de la cible et de la parité miroir optique afin de compenser la rotation de champ 2D sur la séquence. *(Note : la dérotation de champ 2D corrige la rotation due à la monture, et non la rotation propre 3D du globe planétaire.)*
 * **Facteur Drizzle** : Sur-échantillonnage 1.5× et 3.0× pour récupérer les détails haute fréquence lorsque le capteur sous-échantillonne le pouvoir séparateur du télescope.
 * **Correction ADC (Dispersion Atmosphérique)** : Recale automatiquement les canaux Rouge et Bleu sur le Vert pour faire disparaître les liserés atmosphériques irisés.
 * **Accentuation & Adoucissement (*Feathering*)** : Applique une accentuation fine tout en lissant les transitions entre tuiles pour éviter tout effet de quadrillage sur l'image finale.

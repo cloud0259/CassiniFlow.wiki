@@ -13,25 +13,26 @@ CassiniFlow is designed following **Hexagonal Architecture (Ports and Adapters)*
 ```mermaid
 graph TD
     subgraph Presentation["Presentation Layer (Driving Adapters)"]
-        GUI["CassiniFlow.Desktop<br/>(Avalonia UI 11.2, MVVM)"]
+        GUI["CassiniFlow.Desktop<br/>(Avalonia UI 12.1.5, MVVM)"]
         CLI["CassiniFlow.Cli<br/>(Headless Console Runner)"]
     end
 
     subgraph Application["Application Layer (Use Cases & Pipelines)"]
-        UC["Use Cases<br/>(RunPipelineUseCase, PreviewFrameUseCase)"]
+        UC["Use Cases<br/>(RunPipelineUseCase, LiveStackingSessionUseCase, PreviewFrameUseCase)"]
         Pipe["Pipeline Pattern<br/>(FrameProcessingPipeline)"]
     end
 
     subgraph Domain["Domain Layer (Core Pure Logic)"]
-        Entities["Entities & Models<br/>(AstroFrame, Centroid, CropRegion, QualityScore)"]
-        Services["Domain Services<br/>(ImageProcessor, StabilisationEngine, PlanetSizeAnalyzer)"]
-        Ports["Inbound & Outbound Ports"]
+        Entities["Entities & Models<br/>(AstroFrame, Centroid, CropRegion, QualityScore, LiveHistogramData)"]
+        Services["Domain Services<br/>(ImageProcessor, LiveStackingEngine, FieldDerotationEngine)"]
+        Ports["Inbound & Outbound Ports<br/>(ICameraDriver, IMountController, IFocuserController, IFilterWheelController)"]
     end
 
     subgraph Infrastructure["Infrastructure Layer (Driven Adapters)"]
         Codecs["Codecs & Formats<br/>(SerFile, FitsFile, UniversalMediaReader)"]
+        Hardware["Camera & Observatory Drivers<br/>(Alpaca REST, ZWO ASI/EFW, Player One, QHY, ToupTek, SVBony)"]
         Native["Native Libraries<br/>(OpenCV / OpenCvSharp4, FFmpeg CLI)"]
-        Persistence["Storage & Serialization<br/>(ProfileSerializer, WinJuposHelper)"]
+        Persistence["Storage & Serialization<br/>(ProfileSerializer, Astronomical Naming Helper)"]
     end
 
     GUI --> Application

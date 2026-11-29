@@ -4,7 +4,7 @@
 
 # Command Line Interface (CLI) Reference
 
-`CassiniFlow.Cli` is a fast, headless, multiplatform executable designed for night automation scripts, batch queue runners, and integration with capture software (FireCapture, SharpCap, N.I.N.A.).
+`CassiniFlow.Cli` is a fast, headless, multiplatform executable designed for night automation scripts, batch queue runners, and integration with external astronomical capture pipelines.
 
 ---
 

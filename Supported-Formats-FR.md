@@ -14,7 +14,7 @@ CassiniFlow intègre ses propres encodeurs et décodeurs haute performance pour 
 | :--- | :--- | :--- | :--- | :--- |
 | **SER (Lucam Recorder)** | `.ser` | 8-bit, 16-bit | Mono, Bayer RAW, RGB | Lecteur de streaming haute performance. Lecture complète des en-têtes et des horodatages UTC par trame (*trailer timestamps*). |
 | **FITS** | `.fits`, `.fit` | 8-bit, 16-bit, 32-bit | Mono, Cube Couleur 3D | Format standard astronomique avec parsing des mots-clés d'en-tête (DATE-OBS, EXPTIME, TELESCOP, INSTRUME). |
-| **AVI (Astro & Universel)** | `.avi` | 8-bit | Mono, RAW8, RGB24, YUV | Décodage natif via OpenCV. Compatible avec les flux non compressés issus de FireCapture ou SharpCap. |
+| **AVI (Astro & Universel)** | `.avi` | 8-bit | Mono, RAW8, RGB24, YUV | Décodage natif via OpenCV. Compatible avec les flux vidéo astronomiques non compressés. |
 | **MP4 / MOV / MKV** | `.mp4`, `.mov`, `.mkv` | 8-bit | Couleur (YUV420p) | Décodé via OpenCV avec bascule sur FFmpeg. Idéal pour les vidéos planétaires capturées sur smartphone. |
 | **Séquences d'images** | `.bmp`, `.png`, `.tif` | 8-bit, 16-bit | Mono, RGB | Poses uniques ou dossiers de séquences d'images. |
 
@@ -39,5 +39,5 @@ Le format SER est le standard absolu en imagerie planétaire haute vitesse : il 
 CassiniFlow :
 1. Lit chaque horodatage d'origine à la milliseconde près.
 2. Réindexe les horodatages lors du filtrage par qualité ou du rejet des trames floues.
-3. Calcule l'instant moyen d'observation précis indispensable au calcul de dé-rotation sous **WinJUPOS**.
+3. Calcule l'instant moyen d'observation UTC précis pour le nommage astronomique horodaté et les calculs d'éphémérides.
 

@@ -39,5 +39,5 @@ The SER format is the gold standard for high-framerate planetary imaging because
 CassiniFlow:
 1. Reads each frame's original timestamp.
 2. Dynamically re-indexes timestamps when frames are rejected or quality-sorted.
-3. Computes the exact midpoint observation time required for **WinJUPOS** planetary de-rotation calculations.
+3. Computes the exact midpoint observation UTC time for astronomical timestamping and ephemeris alignment.
 

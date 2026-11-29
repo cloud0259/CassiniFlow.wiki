@@ -13,25 +13,26 @@ CassiniFlow est conçu selon les principes de l'**Architecture Hexagonale (Ports
 ```mermaid
 graph TD
     subgraph Presentation["Couche Présentation (Adaptateurs Primaires)"]
-        GUI["CassiniFlow.Desktop<br/>(Avalonia UI 11.2, MVVM)"]
+        GUI["CassiniFlow.Desktop<br/>(Avalonia UI 12.1.5, MVVM)"]
         CLI["CassiniFlow.Cli<br/>(Exécutable console headless)"]
     end
 
     subgraph Application["Couche Application (Cas d'Usage & Pipelines)"]
-        UC["Cas d'usage<br/>(RunPipelineUseCase, PreviewFrameUseCase)"]
+        UC["Cas d'usage<br/>(RunPipelineUseCase, LiveStackingSessionUseCase, PreviewFrameUseCase)"]
         Pipe["Pattern Pipeline<br/>(FrameProcessingPipeline)"]
     end
 
     subgraph Domain["Couche Domaine (Cœur Métier Pur)"]
-        Entities["Entités & Objets Valeurs<br/>(AstroFrame, Centroid, CropRegion, QualityScore)"]
-        Services["Services Domaine Purs<br/>(ImageProcessor, StabilisationEngine, PlanetSizeAnalyzer)"]
-        Ports["Ports Primaires & Secondaires"]
+        Entities["Entités & Objets Valeurs<br/>(AstroFrame, Centroid, CropRegion, QualityScore, LiveHistogramData)"]
+        Services["Services Domaine Purs<br/>(ImageProcessor, LiveStackingEngine, FieldDerotationEngine)"]
+        Ports["Ports Primaires & Secondaires<br/>(ICameraDriver, IMountController, IFocuserController, IFilterWheelController)"]
     end
 
     subgraph Infrastructure["Couche Infrastructure (Adaptateurs Secondaires)"]
         Codecs["Codecs & Formats<br/>(SerFile, FitsFile, UniversalMediaReader)"]
+        Hardware["Pilotes Caméras & Observatoire<br/>(Alpaca REST, ZWO ASI/EFW, Player One, QHY, ToupTek, SVBony)"]
         Native["Bibliothèques Natives<br/>(OpenCV / OpenCvSharp4, FFmpeg CLI)"]
-        Persistence["Stockage & Sérialisation<br/>(ProfileSerializer, WinJuposHelper)"]
+        Persistence["Stockage & Sérialisation<br/>(ProfileSerializer, Helper de nommage horodaté)"]
     end
 
     GUI --> Application

@@ -48,7 +48,8 @@ Generate multiple stack percentages in a single execution without re-reading the
 * **Frame Counts**: e.g., `250`, `500`, `1000` frames.
 CassiniFlow saves each tier as an independent high-bit-depth master file for easy comparison.
 
-#### 5. Post-Stack Enhancements
+#### 5. Post-Stack Enhancements & Alt-Az 2D Field Derotation
+* **Alt-Az 2D Field Derotation (`FieldDerotationEngine`)**: For Alt-Azimuth / Dobsonian mounts, computes the exact parallactic angle variation $q(t) - q(t_{\text{ref}})$ from observer latitude, target altitude, target azimuth, and optical mirror parity to compensate 2D field rotation across the sequence. *(Note: 2D field derotation corrects mount-induced field rotation, not the 3D axial rotation of a planetary globe.)*
 * **Drizzle Scale**: 1.5× and 3.0× sub-pixel interpolation to recover high-frequency detail from slightly undersampled cameras.
 * **Atmospheric Dispersion Correction (ADC)**: Automatically registers Red and Blue color channels against Green to remove atmospheric chromatic fringes.
 * **Sharpening & Feathering**: Blends high-frequency unsharp masking while seamlessly feathering tile boundaries to eliminate grid stitch lines.

@@ -30,28 +30,31 @@ CassiniFlow handles the complete pipeline—from raw capture ingest to final sta
 - 🏆 **Atmospheric Seeing Grading**: Evaluates each frame with gradient sharpness and Laplacian variance, keeping only the sharpest top-K% frames.
 - 🔍 **Drizzle & Restoration**: Built-in 1.5× and 3.0× Drizzle scaling, atmospheric dispersion correction (ADC), and sharpening blend.
 - 🌈 **Fast & High-Quality Debayering**: Supports RGGB, BGGR, GBRG, and GRBG matrices with Bilinear, High-Quality Linear, and Malvar-He-Cutler algorithms.
-- ⏱️ **WinJUPOS Integration**: Retains sub-millisecond frame UTC timestamps in SER format and exports WinJUPOS-compliant filenames for planetary de-rotation.
+- 🎥 **Live Stacking Studio *(Preview)***: Real-time planetary acquisition & stacking with native camera SDKs (ZWO ASI, Player One, QHYCCD, ToupTek, SVBony), cross-platform **ASCOM Alpaca REST**, live RGB histogram, 5-strategy Focus Assistant, Seeing Monitor, ADC alignment indicator, and observatory automation.
+- ⏱️ **Timestamp Preservation & Standard Naming**: Retains sub-millisecond frame UTC timestamps in SER v3 format, generates `.CameraSettings.txt` sidecars, and exports `YYYY-MM-DD-HHMM_S-Target` filenames.
 - ⚡ **Ultra-Low Memory Footprint**: Single-Pass Bounded Top-K Min-Heap architecture keeps RAM consumption under **900 MB** even when processing massive 50+ GB raw SER captures.
 
 ---
 
-### Three Flexible Workflow Modes
+### Four Workflow Modes
 
 ```mermaid
 flowchart TD
     Raw["Raw Capture (SER, FITS, AVI, MP4)"]
+    Cam["Live Camera / ASCOM Alpaca / Video / Simulator"]
 
     subgraph CassiniFlow["CassiniFlow Pipeline"]
         direction TB
         mode1["Mode 1: Direct Stream All-In-One<br/>(Calibration ➔ Centering ➔ Debayer ➔ Multi-Zone AP Stacking)"]
         mode2["Mode 2: Pre-Processing Only<br/>(Centering ➔ Debayer ➔ Quality Top-K ➔ Export Clean SER/FITS)"]
-        mode3["Mode 3: Stacking Only<br/>(AP Grid ➔ Local Warping Alignment ➔ Drizzle ➔ Master Stack)"]
+        mode3["Mode 3: Stacking Only<br/>(AP Grid ➔ Local Warping ➔ Alt-Az 2D Derotation ➔ Drizzle ➔ Master Stack)"]
+        mode4["Mode 4: Live Stacking Studio (Preview)<br/>(Live Calibration ➔ Focus/Seeing/ADC HUD ➔ Live Stack & SER Capture)"]
     end
 
     Raw --> mode1 --> Master["Stacked Master Image (FITS / TIFF / PNG)"]
     Raw --> mode2 --> CleanSER["Optimized SER / FITS Sequence"]
     CleanSER --> mode3 --> Master
-    Master --> WinJupos["WinJUPOS De-rotation & Final Sharpening"]
+    Cam --> mode4 --> LiveOut["Live Master & Timestamped SER + .CameraSettings.txt"]
 ```
 
 ---
@@ -63,13 +66,14 @@ flowchart TD
 | **[Installation & Requirements](Installation-and-Requirements)** | Supported OS (Windows, Linux, WSL2), dependencies, and runtime options. |
 | **[Quickstart Guide](Getting-Started)** | Preprocess and stack your first capture in 3 minutes. |
 | **[Supported Formats](Supported-Formats)** | SER 8/16-bit, FITS mono/color, AVI, MP4, image sequences. |
-| **[GUI Overview](GUI-Overview)** | Guide to the Avalonia desktop interface and real-time AstroViewer. |
-| **[Multi-Zone Stacking](Multi-Zone-Stacking)** | Alignment points (AP), local registration, Drizzle, and multi-tier stacks. |
+| **[GUI Overview](GUI-Overview)** | Guide to the Avalonia 12.1.5 desktop interface, dynamic menus, and AstroViewer. |
+| **[Live Stacking Studio (Preview)](Live-Stacking-Studio)** | Real-time cameras, ASCOM Alpaca, Focus/Seeing/ADC HUD, and observatory automation. |
+| **[Multi-Zone Stacking](Multi-Zone-Stacking)** | Alignment points (AP), local registration, Alt-Az 2D derotation, Drizzle, and multi-tier stacks. |
 | **[Centering & Cropping](Centering-and-Cropping)** | Limb detection, planet diameter estimation, dynamic crop. |
 | **[Debayering Guide](Debayering-Guide)** | Bayer color demosaicing and algorithm comparison. |
 | **[Atmospheric Quality Grading](Quality-Grading)** | Seeing ranking algorithms and bounded heap filtering. |
 | **[Calibration](Calibration)** | Applying Master Dark, Master Flat, and Hot-Pixel correction. |
-| **[WinJUPOS Integration](WinJUPOS-Integration)** | Timestamp preservation and standard planetary naming. |
+| **[Timestamps & Standard Naming](Timestamp-and-Export-Naming)** | UTC timestamp preservation, `.CameraSettings.txt`, and standard planetary naming. |
 | **[CLI Reference](CLI-Reference)** | Headless automation and batch processing flags. |
 | **[Troubleshooting](Troubleshooting)** | Solutions for common issues on Windows and Linux. |
 | **[Hexagonal Architecture](Hexagonal-Architecture)** | Developer guide: Domain-Driven Design, ports, adapters, and zero-allocation. |

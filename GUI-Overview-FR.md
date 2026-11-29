@@ -4,7 +4,7 @@
 
 # Vue d'Ensemble de l'Interface Graphique (Desktop)
 
-L'interface de CassiniFlow est conçue avec **Avalonia UI 11.2** et le pattern **MVVM**. Elle offre un affichage fluide, des thèmes adaptés (Sombre, Clair, Vision Nocturne Rouge pour le terrain) et un bilinguisme direct Français / Anglais.
+L'interface de CassiniFlow est conçue avec **Avalonia UI 12.1.5** et le pattern **MVVM**. Elle offre un affichage fluide, trois thèmes natifs (`DeepSpaceDark`, `CleanLabLight`, `NightVision`), des menus dynamiques et un bilinguisme direct Français / Anglais.
 
 ![Interface CassiniFlow](images/cassiniflow_screen_dark.png)
 
@@ -61,11 +61,23 @@ Organisé en volets dépliables :
 3. **Débayérisation** : Choix de la matrice (RGGB, BGGR, GBRG, GRBG) et de l'algorithme (Bilinéaire, HQ Linear, Malvar-He-Cutler).
 4. **Tri de qualité (Seeing)** : Pourcentage ou nombre d'images à conserver, choix de la métrique.
 5. **Calibration** : Master Dark, Master Flat, élimination des pixels chauds (*Hot Pixels*).
-6. **Exportation** : Format cible (SER, FITS, AVI...), convention de nommage WinJUPOS, dossier de sortie.
+6. **Exportation** : Format cible (SER, FITS, AVI...), nommage astronomique horodaté (`YYYY-MM-DD-HHMM_S-Cible`), dossier de sortie.
 
 ---
 
-### 4. Barre Inférieure de Télémétrie
+### 4. Modes de Travail, Menus Dynamiques & Paramètres Unifiés
+
+* **4 Modes de Travail** dans la barre supérieure :
+  1. **Flux Direct (Tout-en-Un)**
+  2. **Prétraitement Seul**
+  3. **Empilement Seul**
+  4. **Live Stacking *(preview)*** — dispose d'un **viewer live isolé** (distinct des aperçus de fichiers/masters hors-ligne) et **verrouille le changement d'onglet** tant que l'empilement en direct est actif.
+* **Menus Principaux Sensibles à l'État** : Les entrées *Fichier*, *Aperçu* et *Actions* s'adaptent automatiquement au mode actif et désactivent les actions incompatibles avec l'état courant.
+* **Boîte de Paramètres Unifiée** : Permet de régler le thème (`DeepSpaceDark`, `CleanLabLight`, `NightVision`), la langue (`FR` / `EN`) et l'affichage des simulateurs matériels (désactivés par défaut).
+
+---
+
+### 5. Barre Inférieure de Télémétrie
 
 Pendant l'exécution, vous suivez en direct :
 * La cadence de calcul en **images par seconde (FPS)**.

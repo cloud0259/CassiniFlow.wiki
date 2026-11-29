@@ -63,4 +63,4 @@ If your camera has a color CMOS sensor (OSC) capturing in RAW format:
 
 1. Click **Start Processing**.
 2. Watch the live progress report showing detection, alignment point correlation, and summation.
-3. Once completed, your stacked master images (`.fits`, `.tif`, or `.png`) are saved in the output directory, ready for planetary de-rotation under WinJUPOS or finishing with wavelets!
+3. Once completed, your stacked master images (`.fits`, `.tif`, or `.png`) are saved in the output directory with preserved UTC timestamps, ready for final wavelet sharpening!
